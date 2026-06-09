@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Coin Flip</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <h1>Welcome to Coin Flip</h1>
+        <form method="POST">
+                
+            
+           <input type="number" name="number_of_flips" placeholder="Number of flips">
+            <input type="text" name="bet_heads_tails" placeholder="Pick: heads or tails">
+            <button type="submit">Submit</button>
+        </form> 
+        {% if result %}
+        <div class="result">
+        Heads: {{result.heads}}
+        Tails: {{result.tails}}
+        Result: {{result.winner}}
+        </div>
+        {% endif %}
+    <div class="table-wrapper">   
+        <table>
+            
+        <tr>
+            <th>Rounds</th>
+            <th>Heads</th>
+            <th>Tails</th>
+            <th>Winner</th>
+        </tr>
+        {% for item in history %}
+       <tr>
+            
+            <td>{{ loop.index }}</td>
+            <td>{{ item.heads }}</td>
+            <td>{{ item.tails }}</td>
+            <td>{{ item.winner }}</td>
+       </tr>
+       {% endfor %} 
+    </table>
+</div>
+    </body>
+</html>
